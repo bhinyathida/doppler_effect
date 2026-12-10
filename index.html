@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ปรากฏการณ์ดอปเพลอร์ (Doppler Effect) - สื่อการสอนฟิสิกส์</title>
+
+  <!-- Google Fonts: Kanit & Sarabun & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --navy-header: #0b192c;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-tint-blue: #eff6ff;
+      --bg-tint-emerald: #ecfdf5;
+      --bg-tint-amber: #fffbeb;
+      --bg-tint-rose: #fff1f2;
+      --border-light: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-blue-dark: #1d4ed8;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kanit', 'Sarabun', 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Top Course & Instructor Bar */
+    .course-topbar {
+      background-color: var(--navy-header);
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 0.92rem;
+      border-bottom: 2px solid #1e3a8a;
+    }
+
+    .course-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .instructor-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+    }
+
+    .instructor-name {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .divider-pipe {
+      color: #64748b;
+    }
+
+    /* App Header Bar */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-title p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-blue-dark);
+      border-color: var(--accent-blue-dark);
+    }
+
+    .btn-warning {
+      background-color: #f59e0b;
+      border-color: #d97706;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background-color: #fbbf24;
+    }
+
+    .btn-danger-outline {
+      background-color: #fff1f2;
+      border-color: #fda4af;
+      color: #be123c;
+      font-weight: 600;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: #ffe4e6;
+      border-color: #fb7185;
+    }
+
+    .btn-quiz-toggle {
+      background-color: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .btn-quiz-toggle:hover {
+      background-color: #d1fae5;
+    }
+
+    .btn-quiz-toggle.active {
+      background-color: #059669;
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1360px;
+      margin: 16px auto 36px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Simulation Canvas Wrapper */
+    .sim-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    canvas#simCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+
+    @media (max-width: 640px) {
+      canvas#simCanvas {
+        height: 290px;
+      }
+    }
+
+    /* Light High-Contrast HUD Bar inside Simulation Card */
+    .sim-hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .sim-hud-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hud-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .hud-box.highlight-heard {
+      background-color: var(--bg-tint-blue);
+      border-color: #93c5fd;
+    }
+
+    .hud-box.highlight-meet {
+      background-color: var(--bg-tint-emerald);
+      border-color: #6ee7b7;
+    }
+
+    .hud-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .hud-value {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hud-box.highlight-heard .hud-value {
+      color: #1d4ed8;
+    }
+
+    /* Controls & Audio Bar */
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .playback-buttons, .audio-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-audio {
+      background-color: var(--bg-soft);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .btn-audio.playing {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .btn-mute {
+      background-color: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .btn-mute:hover:not(:disabled) {
+      background-color: #fef3c7;
+    }
+
+    .btn-mute.muted {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* Formula & Calculation Box (Light Theme + LaTeX) */
+    .formula-panel {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Signed Velocity Breakdown Box */
+    .velocity-sign-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .velocity-sign-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .velocity-sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .velocity-sign-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .v-sign-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #2563eb;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .v-sign-item.source-item {
+      border-left-color: #dc2626;
+    }
+
+    .v-sign-item.observer-item {
+      border-left-color: #059669;
+    }
+
+    .v-sign-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .v-sign-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .v-sign-reason {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .formula-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .formula-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .formula-box-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .latex-line {
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .latex-sub-line {
+      font-size: 0.94rem;
+      color: #1e293b;
+      background-color: #f8fafc;
+      border-left: 3px solid var(--accent-blue);
+      padding: 6px 10px;
+      margin-top: 6px;
+      border-radius: 0 6px 6px 0;
+      overflow-x: auto;
+    }
+
+    /* Controls Column */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-badge {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      min-width: 86px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      height: 6px;
+      border-radius: 4px;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Sound Speed Mode Tabs */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: #e2e8f0;
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .temp-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .temp-input-row input[type="number"] {
+      width: 110px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: #ffffff;
+    }
+
+    .temp-calc-display {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .temp-calc-step {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-subtle);
+      color: #1e3a8a;
+    }
+
+    /* Direction Buttons */
+    .dir-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dir-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .dir-btn.active {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    /* Presets */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .preset-btn:hover {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    /* Variable Tooltip System */
+    .var-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      cursor: help;
+      border-bottom: 1.5px dashed #0284c7;
+      transition: background-color 0.15s;
+    }
+
+    .var-tip:hover {
+      background-color: #bae6fd;
+    }
+
+    #floatingTooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 300px;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #2563eb;
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      pointer-events: none;
+      display: none;
+    }
+
+    #floatingTooltip .tip-title {
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    #floatingTooltip .tip-unit {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      color: #475569;
+      background-color: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Quiz Section (Hidden by default until "ทำแบบทดสอบ" is clicked) */
+    #quizSection {
+      display: none;
+      margin-top: 4px;
+    }
+
+    #quizSection.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background-color: var(--bg-soft);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quiz-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quiz-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .quiz-dot.current {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .quiz-dot.answered:not(.current) {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+
+    .question-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .question-text {
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-blue);
+      background-color: #eff6ff;
+    }
+
+    .option-card.selected {
+      border-color: var(--accent-blue);
+      background-color: #dbeafe;
+      font-weight: 600;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .option-letter {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .quiz-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    /* Quiz Evaluation & All Explanations View */
+    .quiz-results-summary {
+      background-color: var(--bg-tint-blue);
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .review-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid #10b981;
+    }
+
+    .review-item.incorrect {
+      border-left: 5px solid #ef4444;
+    }
+
+    .review-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .review-badge.correct {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .review-badge.incorrect {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .explanation-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Course & Instructor Bar -->
+  <div class="course-topbar">
+    <div class="course-title-group">
+      <span class="status-dot"></span>
+      <span id="txtCourseTitle">รายวิชาฟิสิกส์ (คลื่นเสียง)</span>
+    </div>
+    <div class="instructor-group">
+      <span><span id="txtInstructorLabel">ผู้สอน:</span> <span class="instructor-name" id="txtInstructorName">อิศรา โคตุทา</span></span>
+      <span class="divider-pipe">|</span>
+      <span id="txtInstitution">สาขาฟิสิกส์ประยุกต์ คณะวิศวกรรมศาสตร์ มทร.อีสาน วิทยาเขตขอนแก่น</span>
+    </div>
+  </div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-title">
+        <h1 id="txtAppTitle">สื่อการสอนฟิสิกส์: ปรากฏการณ์ดอปเพลอร์ (Doppler Effect)</h1>
+        <p id="txtAppSubtitle">จำลองการเคลื่อนที่ของคลื่นเสียงระหว่างรถขายไอศกรีมและผู้ฟัง พร้อมระบบเสียงสังเคราะห์และแบบทดสอบ</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-quiz-toggle" id="btnToggleQuiz">
+          <span>📝</span> <span id="txtBtnQuiz">ทำแบบทดสอบ</span>
+        </button>
+        <button type="button" class="btn" id="btnLangToggle">
+          <span>🌐</span> <span id="txtLangSwitch">EN / ไทย</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <div class="workspace-grid">
+      <!-- Left Column: Simulation Canvas + HUD + Equations -->
+      <div class="sim-column">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🚐</span> <span id="txtSimCardTitle">หน้าต่างจำลองปรากฏการณ์ดอปเพลอร์</span>
+            </div>
+            <div class="playback-buttons">
+              <button type="button" class="btn btn-primary" id="btnStart">
+                <span>▶</span> <span id="txtBtnStart">เริ่มจำลอง</span>
+              </button>
+              <button type="button" class="btn btn-warning" id="btnPause" disabled>
+                <span>⏸</span> <span id="txtBtnPause">หยุดชั่วคราว</span>
+              </button>
+              <button type="button" class="btn" id="btnReset">
+                <span>↺</span> <span id="txtBtnReset">รีเซ็ต</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-container">
+            <canvas id="simCanvas"></canvas>
+          </div>
+
+          <!-- High-Contrast Light HUD Metrics -->
+          <div class="sim-hud-grid">
+            <div class="hud-box">
+              <div class="hud-label">
+                <span id="txtHudFs">ความถี่แหล่งกำเนิด</span> (<span class="var-tip" data-var="fs">f<sub>s</sub></span>)
+              </div>
+              <div class="hud-value" id="valFsDisplay">500.0 Hz</div>
+            </div>
+
+            <div class="hud-box highlight-heard" id="hudFoCard">
+              <div class="hud-label">
+                <span id="txtHudFo">ความถี่ที่ผู้ฟังได้ยิน</span> (<span class="var-tip" data-var="fo">f<sub>o</sub></span>)
+              </div>
+              <div class="hud-value" id="valFoDisplay">531.0 Hz</div>
+            </div>
+
+            <div class="hud-box" id="hudDxCard">
+              <div class="hud-label">
+                <span id="txtHudDx">การกระจัดสัมพัทธ์</span> (<span class="var-tip" data-var="dx">Δx</span>)
+              </div>
+              <div class="hud-value" id="valDxDisplay">40.0 m</div>
+            </div>
+
+            <div class="hud-box">
+              <div class="hud-label">
+                <span id="txtHudLambda">ความยาวคลื่นด้านผู้ฟัง</span> (<span class="var-tip" data-var="lambda">λ'</span>)
+              </div>
+              <div class="hud-value" id="valLambdaDisplay">0.65 m</div>
+            </div>
+          </div>
+
+          <!-- Audio Controls Toolbar -->
+          <div class="sim-toolbar">
+            <div style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary);" id="txtAudioLabel">
+              🔊 ทดลองฟังเสียง
+            </div>
+            <div class="audio-buttons">
+              <button type="button" class="btn btn-audio" id="btnAudioSource">
+                <span>🔈</span> <span id="txtBtnSoundFs">ฟังเสียงแหล่งกำเนิด (f_s)</span>
+              </button>
+              <button type="button" class="btn btn-audio" id="btnAudioObserver">
+                <span>🎧</span> <span id="txtBtnSoundFo">ฟังเสียงที่ผู้ฟังได้ยิน (f_o)</span>
+              </button>
+              <button type="button" class="btn btn-mute" id="btnAudioMute" disabled>
+                <span id="iconAudioMute">🔇</span> <span id="txtBtnAudioMute">ปิดเสียงชั่วคราว</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LaTeX Equations & Live Calculation Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📐</span> <span id="txtFormulaCardTitle">สมการปรากฏการณ์ดอปเพลอร์</span>
+            </div>
+          </div>
+          <div class="formula-panel">
+            <!-- Step 1: Signed Speed Values & Short Reasons before Calculation -->
+            <div class="velocity-sign-box">
+              <div class="velocity-sign-title" id="txtVelocitySignTitle">
+                การกำหนดค่าอัตราเร็วและเครื่องหมายก่อนแทนค่าในสมการ:
+              </div>
+              <div class="velocity-sign-grid">
+                <div class="v-sign-item">
+                  <div class="v-sign-label"><span id="txtSignLabelV">อัตราเร็วเสียงในอากาศ</span> (v)</div>
+                  <div class="v-sign-val" id="valSignV">+346.0 m/s</div>
+                  <div class="v-sign-reason" id="reasonSignV">อัตราเร็วเสียงในอากาศมีค่าเป็นบวกเสมอ</div>
+                </div>
+                <div class="v-sign-item source-item">
+                  <div class="v-sign-label"><span id="txtSignLabelVs">อัตราเร็วเสียงของแหล่งกำเนิด</span> (v<sub>s</sub>)</div>
+                  <div class="v-sign-val" id="valSignVs">-20 m/s</div>
+                  <div class="v-sign-reason" id="reasonSignVs">เคลื่อนที่เข้าหาผู้ฟัง (หน้าคลื่นอัดตัว) ใช้เครื่องหมาย -</div>
+                </div>
+                <div class="v-sign-item observer-item">
+                  <div class="v-sign-label"><span id="txtSignLabelVo">อัตราเร็วเสียงของผู้ฟัง</span> (v<sub>o</sub>)</div>
+                  <div class="v-sign-val" id="valSignVo">0 m/s</div>
+                  <div class="v-sign-reason" id="reasonSignVo">ผู้ฟังอยู่นิ่ง ไม่มีการเคลื่อนที่</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Frequency & Wavelength Calculations -->
+            <div class="formula-grid">
+              <div class="formula-box">
+                <div class="formula-box-title">
+                  <span id="txtDopplerEqTitle">ความถี่เสียงที่ผู้ฟังได้ยิน</span>
+                </div>
+                <div class="latex-line" id="latexDopplerGeneral"></div>
+                <div class="latex-sub-line" id="latexDopplerSub"></div>
+              </div>
+
+              <div class="formula-box">
+                <div class="formula-box-title">
+                  <span id="txtWaveEqTitle">ความยาวคลื่นเสียงที่ผู้ฟังได้ยิน</span>
+                </div>
+                <div class="latex-line" id="latexLambdaGeneral"></div>
+                <div class="latex-sub-line" id="latexLambdaSub"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Parameter Controls -->
+      <div class="controls-column">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🎛️</span> <span id="txtControlsTitle">แผงปรับค่าตัวแปร</span>
+            </div>
+          </div>
+
+          <!-- 1. Source Frequency (250 - 1000 Hz) -->
+          <div class="control-group" style="margin-bottom: 12px;">
+            <div class="control-header">
+              <label class="control-label" for="sliderFs">
+                <span id="txtCtrlFs">ความถี่เสียงจากแหล่งกำเนิด</span>
+                <span class="var-tip" data-var="fs">f<sub>s</sub></span>
+              </label>
+              <span class="control-badge" id="badgeFs">500 Hz</span>
+            </div>
+            <input type="range" id="sliderFs" min="250" max="1000" step="5" value="500" />
+            <div class="range-ticks">
+              <span>250 Hz</span>
+              <span>625 Hz</span>
+              <span>1000 Hz</span>
+            </div>
+          </div>
+
+          <!-- 2. Speed of Sound in Air (Direct vs Temperature Formula) -->
+          <div class="control-group" style="margin-bottom: 12px;">
+            <div class="control-header">
+              <span class="control-label">
+                <span id="txtCtrlV">อัตราเร็วเสียงในอากาศ</span>
+                <span class="var-tip" data-var="v">v</span>
+              </span>
+              <span class="control-badge" id="badgeV">346.0 m/s</span>
+            </div>
+
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="btnModeDirect" data-mode="direct">
+                <span id="txtModeDirect">กำหนดค่าโดยตรง</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnModeTemp" data-mode="temp">
+                <span id="txtModeTemp">คำนวณจากอุณหภูมิ (T)</span>
+              </button>
+            </div>
+
+            <!-- Direct Speed Sub-panel -->
+            <div id="panelDirectV">
+              <input type="range" id="sliderV" min="310" max="380" step="1" value="346" />
+              <div class="range-ticks">
+                <span>310 m/s</span>
+                <span>345 m/s</span>
+                <span>380 m/s</span>
+              </div>
+            </div>
+
+            <!-- Temperature Formula Sub-panel -->
+            <div id="panelTempV" style="display: none;">
+              <div class="temp-input-row">
+                <label for="inputTemp" style="font-size: 0.9rem; font-weight: 500;">
+                  <span id="txtTempInputLabel">อุณหภูมิอากาศ</span> (<span class="var-tip" data-var="T">T</span>):
+                </label>
+                <input type="number" id="inputTemp" min="-20" max="60" step="0.5" value="25" />
+                <span style="font-weight: 600;">°C</span>
+              </div>
+              <div class="temp-calc-display">
+                <div id="latexTempFormula"></div>
+                <div class="temp-calc-step" id="latexTempSubstituted"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Source Velocity (vs) -->
+          <div class="control-group" style="margin-bottom: 12px;">
+            <div class="control-header">
+              <label class="control-label" for="sliderVs">
+                <span id="txtCtrlVs">ความเร็วแหล่งกำเนิดเสียง (รถไอศกรีม)</span>
+                <span class="var-tip" data-var="vs">v<sub>s</sub></span>
+              </label>
+              <span class="control-badge" id="badgeVs">20 m/s</span>
+            </div>
+            <input type="range" id="sliderVs" min="0" max="60" step="1" value="20" />
+            <div class="dir-row">
+              <button type="button" class="dir-btn" id="btnVsLeft" data-dir="-1">
+                ← <span id="txtVsLeft">เคลื่อนที่ไปทางซ้าย</span>
+              </button>
+              <button type="button" class="dir-btn active" id="btnVsRight" data-dir="1">
+                <span id="txtVsRight">เคลื่อนที่ไปทางขวา</span> →
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Observer Velocity (vo) -->
+          <div class="control-group" style="margin-bottom: 12px;">
+            <div class="control-header">
+              <label class="control-label" for="sliderVo">
+                <span id="txtCtrlVo">ความเร็วผู้ฟัง (เด็กผู้หญิง)</span>
+                <span class="var-tip" data-var="vo">v<sub>o</sub></span>
+              </label>
+              <span class="control-badge" id="badgeVo">0 m/s</span>
+            </div>
+            <input type="range" id="sliderVo" min="0" max="30" step="1" value="0" />
+            <div class="dir-row">
+              <button type="button" class="dir-btn active" id="btnVoLeft" data-dir="-1">
+                ← <span id="txtVoLeft">เคลื่อนที่ไปทางซ้าย</span>
+              </button>
+              <button type="button" class="dir-btn" id="btnVoRight" data-dir="1">
+                <span id="txtVoRight">เคลื่อนที่ไปทางขวา</span> →
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Scenarios -->
+          <div class="control-group">
+            <div style="font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);" id="txtPresetLabel">
+              ⚡ ความถี่เสียงที่ผู้ฟังได้ยิน
+            </div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn" data-preset="approach">1. รถวิ่งเข้าหาผู้ฟังอยู่นิ่ง</button>
+              <button type="button" class="preset-btn" data-preset="recede">2. รถวิ่งออกจากผู้ฟังอยู่นิ่ง</button>
+              <button type="button" class="preset-btn" data-preset="bothTowards">3. ต่างฝ่ายต่างวิ่งเข้าหากัน</button>
+              <button type="button" class="preset-btn" data-preset="observerChase">4. ผู้ฟังวิ่งไล่ตามรถ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Multiple-Choice Quiz Section (Hidden until clicked) -->
+    <section class="card" id="quizSection">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🎓</span> <span id="txtQuizSectionTitle">แบบทดสอบความเข้าใจเรื่องปรากฏการณ์ดอปเพลอร์ (5 ข้อ)</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn" id="btnRegenerateQuiz">
+            <span>🔄</span> <span id="txtBtnNewQuestions">สุ่มโจทย์ชุดใหม่</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btnCancelQuizTop">
+            <span>✕</span> <span id="txtBtnCancelQuizTop">ยกเลิกทำแบบทดสอบ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Single-Question View -->
+      <div id="quizActiveContainer">
+        <div class="quiz-progress-bar">
+          <div style="font-weight: 600; font-size: 0.95rem;" id="txtQuestionCounter">ข้อที่ 1 จาก 5</div>
+          <div class="quiz-dots" id="quizDots"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="question-text" id="quizQuestionText"></div>
+          <div class="options-list" id="quizOptionsList"></div>
+        </div>
+
+        <div class="quiz-nav-footer">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn" id="btnPrevQuestion" disabled>
+              ← <span id="txtBtnPrev">ข้อก่อนหน้า</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btnCancelQuizBottom">
+              <span>✕</span> <span id="txtBtnCancelQuizBottom">ยกเลิกทำแบบทดสอบ</span>
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-primary" id="btnNextQuestion" disabled>
+              <span id="txtBtnNext">ข้อถัดไป</span> →
+            </button>
+            <button type="button" class="btn btn-primary" id="btnSubmitQuiz" style="display: none; background-color: #059669; border-color: #047857;" disabled>
+              <span>✅</span> <span id="txtBtnEvaluate">ประเมินผล</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evaluation & All Explanations View -->
+      <div id="quizResultContainer" style="display: none;">
+        <div class="quiz-results-summary">
+          <div>
+            <div style="font-size: 0.9rem; color: #1e40af; font-weight: 600;" id="txtScoreHeading">ผลการประเมินแบบทดสอบ</div>
+            <div class="score-display" id="txtScoreValue">ได้คะแนน 0 / 5 คะแนน (0%)</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary" id="btnRetakeNewQuiz">
+              <span>🔄</span> <span id="txtBtnRetake">ทำแบบทดสอบชุดใหม่ (สุ่มตัวเลขใหม่)</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btnCloseQuizResult">
+              <span>✕</span> <span id="txtBtnCloseResult">ปิดหน้าแบบทดสอบ</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="quizReviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Tooltip for Variables -->
+  <div id="floatingTooltip">
+    <div class="tip-title" id="tipTitle"></div>
+    <div id="tipDesc"></div>
+    <div class="tip-unit" id="tipUnit"></div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. BILINGUAL DICTIONARY & VARIABLE TOOLTIPS
+     *************************************************************************/
+    const I18N = {
+      th: {
+        courseTitle: "รายวิชาฟิสิกส์ (คลื่นเสียง)",
+        instructorLabel: "ผู้สอน:",
+        instructorName: "อิศรา โคตุทา",
+        institution: "สาขาฟิสิกส์ประยุกต์ คณะวิศวกรรมศาสตร์ มทร.อีสาน วิทยาเขตขอนแก่น",
+        appTitle: "สื่อการสอนฟิสิกส์: ปรากฏการณ์ดอปเพลอร์ (Doppler Effect)",
+        appSubtitle: "จำลองการเคลื่อนที่ของคลื่นเสียงระหว่างรถขายไอศกรีมและผู้ฟัง พร้อมระบบเสียงสังเคราะห์และแบบทดสอบ",
+        btnQuiz: "ทำแบบทดสอบ",
+        btnQuizClose: "ยกเลิกทำแบบทดสอบ",
+        btnCancelQuiz: "ยกเลิกทำแบบทดสอบ",
+        btnCloseResult: "ปิดหน้าแบบทดสอบ",
+        langSwitch: "EN / ไทย",
+        simCardTitle: "หน้าต่างจำลองปรากฏการณ์ดอปเพลอร์",
+        btnStart: "เริ่มจำลอง",
+        btnPause: "หยุดชั่วคราว",
+        btnReset: "รีเซ็ต",
+        hudFs: "ความถี่แหล่งกำเนิด",
+        hudFo: "ความถี่ที่ผู้ฟังได้ยิน",
+        hudDx: "การกระจัดสัมพัทธ์",
+        hudLambda: "ความยาวคลื่นด้านผู้ฟัง",
+        audioLabel: "🔊 ทดลองฟังเสียง",
+        btnSoundFs: "ฟังเสียงแหล่งกำเนิด (f_s)",
+        btnSoundFo: "ฟังเสียงที่ผู้ฟังได้ยิน (f_o)",
+        btnAudioMute: "ปิดเสียงชั่วคราว",
+        btnAudioUnmute: "เปิดเสียง",
+        formulaCardTitle: "สมการปรากฏการณ์ดอปเพลอร์",
+        velocitySignTitle: "การกำหนดค่าอัตราเร็วและเครื่องหมายก่อนแทนค่าในสมการ:",
+        signLabelV: "อัตราเร็วเสียงในอากาศ",
+        signLabelVs: "อัตราเร็วเสียงของแหล่งกำเนิด",
+        signLabelVo: "อัตราเร็วเสียงของผู้ฟัง",
+        reasonV: "อัตราเร็วเสียงในอากาศมีค่าเป็นบวกเสมอ",
+        reasonMeet: "พบกันพอดี (Δx = 0) จึงไม่มีผลดอปเพลอร์",
+        reasonVsZero: "แหล่งกำเนิดเสียงอยู่นิ่ง ไม่มีการเคลื่อนที่",
+        reasonVsToward: "เคลื่อนที่เข้าหาผู้ฟัง (หน้าคลื่นอัดตัว) ใช้เครื่องหมาย -",
+        reasonVsAway: "เคลื่อนที่ออกจากผู้ฟัง (หน้าคลื่นขยายตัว) ใช้เครื่องหมาย +",
+        reasonVoZero: "ผู้ฟังอยู่นิ่ง ไม่มีการเคลื่อนที่",
+        reasonVoToward: "เคลื่อนที่เข้าหาแหล่งกำเนิด (รับคลื่นถี่ขึ้น) ใช้เครื่องหมาย +",
+        reasonVoAway: "เคลื่อนที่ออกจากแหล่งกำเนิด (รับคลื่นห่างขึ้น) ใช้เครื่องหมาย -",
+        dopplerEqTitle: "ความถี่เสียงที่ผู้ฟังได้ยิน",
+        waveEqTitle: "ความยาวคลื่นเสียงที่ผู้ฟังได้ยิน",
+        controlsTitle: "แผงปรับค่าตัวแปร",
+        ctrlFs: "ความถี่เสียงจากแหล่งกำเนิด",
+        ctrlV: "อัตราเร็วเสียงในอากาศ",
+        modeDirect: "กำหนดค่าโดยตรง",
+        modeTemp: "คำนวณจากอุณหภูมิ (T)",
+        tempInputLabel: "อุณหภูมิอากาศ",
+        ctrlVs: "ความเร็วแหล่งกำเนิดเสียง (รถไอศกรีม)",
+        vsLeft: "เคลื่อนที่ไปทางซ้าย",
+        vsRight: "เคลื่อนที่ไปทางขวา",
+        ctrlVo: "ความเร็วผู้ฟัง (เด็กผู้หญิง)",
+        voLeft: "เคลื่อนที่ไปทางซ้าย",
+        voRight: "เคลื่อนที่ไปทางขวา",
+        presetLabel: "⚡ ความถี่เสียงที่ผู้ฟังได้ยิน",
+        presets: [
+          "1. รถวิ่งเข้าหาผู้ฟังอยู่นิ่ง",
+          "2. รถวิ่งออกจากผู้ฟังอยู่นิ่ง",
+          "3. ต่างฝ่ายต่างวิ่งเข้าหากัน",
+          "4. ผู้ฟังวิ่งไล่ตามรถ"
+        ],
+        quizSectionTitle: "แบบทดสอบความเข้าใจเรื่องปรากฏการณ์ดอปเพลอร์ (5 ข้อ)",
+        btnNewQuestions: "สุ่มโจทย์ชุดใหม่",
+        btnPrev: "ข้อก่อนหน้า",
+        btnNext: "ข้อถัดไป",
+        btnEvaluate: "ประเมินผล",
+        scoreHeading: "ผลการประเมินแบบทดสอบ",
+        btnRetake: "ทำแบบทดสอบชุดใหม่ (สุ่มตัวเลขใหม่)"
+      },
+      en: {
+        courseTitle: "Physics Course (Sound Waves)",
+        instructorLabel: "Instructor:",
+        instructorName: "Isara Kotutha",
+        institution: "Department of Applied Physics, Faculty of Engineering, RMUTI Khon Kaen Campus",
+        appTitle: "Physics Simulation: The Doppler Effect",
+        appSubtitle: "Interactive sound wave propagation between an ice cream cart and a listener with Web Audio & self-assessment quiz",
+        btnQuiz: "Take Quiz",
+        btnQuizClose: "Cancel Quiz",
+        btnCancelQuiz: "Cancel Quiz",
+        btnCloseResult: "Close Quiz",
+        langSwitch: "ไทย / EN",
+        simCardTitle: "Doppler Effect Simulation Viewport",
+        btnStart: "Start",
+        btnPause: "Pause",
+        btnReset: "Reset",
+        hudFs: "Source Frequency",
+        hudFo: "Observed Frequency",
+        hudDx: "Relative Displacement",
+        hudLambda: "Observed Wavelength",
+        audioLabel: "🔊 Listen to Sound",
+        btnSoundFs: "Source Tone (f_s)",
+        btnSoundFo: "Listener Tone (f_o)",
+        btnAudioMute: "Mute",
+        btnAudioUnmute: "Unmute",
+        formulaCardTitle: "Doppler Effect Equations",
+        velocitySignTitle: "Signed Speed Values & Sign Convention Rationale:",
+        signLabelV: "Speed of Sound in Air",
+        signLabelVs: "Source Sound Speed",
+        signLabelVo: "Observer Sound Speed",
+        reasonV: "Speed of sound in air is always positive",
+        reasonMeet: "Coincident position (Δx = 0), no Doppler shift",
+        reasonVsZero: "Source is stationary (zero velocity)",
+        reasonVsToward: "Moving toward listener (compresses waves) → minus (-)",
+        reasonVsAway: "Moving away from listener (stretches waves) → plus (+)",
+        reasonVoZero: "Observer is stationary (zero velocity)",
+        reasonVoToward: "Moving toward source (encounters more waves) → plus (+)",
+        reasonVoAway: "Moving away from source (encounters fewer waves) → minus (-)",
+        dopplerEqTitle: "Observed Sound Frequency",
+        waveEqTitle: "Observed Wavelength",
+        controlsTitle: "Parameter Controls",
+        ctrlFs: "Source Sound Frequency",
+        ctrlV: "Speed of Sound in Air",
+        modeDirect: "Direct Value",
+        modeTemp: "From Air Temp (T)",
+        tempInputLabel: "Air Temperature",
+        ctrlVs: "Source Velocity (Ice Cream Cart)",
+        vsLeft: "Move Left",
+        vsRight: "Move Right",
+        ctrlVo: "Observer Velocity (Girl)",
+        voLeft: "Move Left",
+        voRight: "Move Right",
+        presetLabel: "⚡ Observed Sound Frequency",
+        presets: [
+          "1. Cart approaches stationary girl",
+          "2. Cart recedes from stationary girl",
+          "3. Both move toward each other",
+          "4. Girl chases moving cart"
+        ],
+        quizSectionTitle: "Doppler Effect Self-Assessment Quiz (5 Questions)",
+        btnNewQuestions: "New Random Set",
+        btnPrev: "Previous",
+        btnNext: "Next",
+        btnEvaluate: "Evaluate",
+        scoreHeading: "Quiz Evaluation Summary",
+        btnRetake: "Take New Randomized Quiz"
+      }
+    };
+
+    const VAR_TOOLTIPS = {
+      fs: {
+        th: {
+          title: "ความถี่ของแหล่งกำเนิดเสียง (f_s)",
+          desc: "จำนวนรอบของการสั่นของคลื่นเสียงที่รถขายไอศกรีมปล่อยออกมาใน 1 วินาที เป็นค่าความถี่จริงของแหล่งกำเนิด",
+          unit: "หน่วย: เฮิรตซ์ (Hz)"
+        },
+        en: {
+          title: "Source Frequency (f_s)",
+          desc: "The actual frequency of sound waves emitted per second by the ice cream cart.",
+          unit: "Unit: Hertz (Hz)"
+        }
+      },
+      fo: {
+        th: {
+          title: "ความถี่เสียงที่ผู้ฟังได้ยิน (f_o)",
+          desc: "ความถี่ปรากฏที่ผู้ฟังรับรู้ได้จริง ซึ่งจะสูงขึ้นเมื่อเคลื่อนที่เข้าหากัน ลดลงเมื่อเคลื่อนที่ออกจากกัน และเท่ากับ f_s พอดี ณ ตำแหน่งที่พบกัน",
+          unit: "หน่วย: เฮิรตซ์ (Hz)"
+        },
+        en: {
+          title: "Observed Frequency (f_o)",
+          desc: "The apparent frequency perceived by the listener. Increases when approaching, decreases when receding, and equals f_s at coincidence.",
+          unit: "Unit: Hertz (Hz)"
+        }
+      },
+      v: {
+        th: {
+          title: "อัตราเร็วเสียงในอากาศ (v)",
+          desc: "อัตราเร็วการเคลื่อนที่ของหน้าคลื่นเสียงผ่านตัวกลางอากาศ ขึ้นอยู่กับอุณหภูมิของอากาศตามสมการ v = 331 + 0.6T",
+          unit: "หน่วย: เมตรต่อวินาที (m/s)"
+        },
+        en: {
+          title: "Speed of Sound in Air (v)",
+          desc: "The propagation speed of sound wavefronts through air, dependent on temperature via v = 331 + 0.6T.",
+          unit: "Unit: meters per second (m/s)"
+        }
+      },
+      T: {
+        th: {
+          title: "อุณหภูมิของอากาศ (T)",
+          desc: "อุณหภูมิของอากาศแวดล้อมในหน่วยองศาเซลเซียส ใช้คำนวณอัตราเร็วเสียงในอากาศได้จาก v = 331 + 0.6T",
+          unit: "หน่วย: องศาเซลเซียส (°C)"
+        },
+        en: {
+          title: "Air Temperature (T)",
+          desc: "Ambient air temperature in degrees Celsius used to compute speed of sound via v = 331 + 0.6T.",
+          unit: "Unit: degrees Celsius (°C)"
+        }
+      },
+      vs: {
+        th: {
+          title: "ความเร็วของแหล่งกำเนิดเสียง (v_s)",
+          desc: "อัตราเร็วและทิศทางการเคลื่อนที่ของรถขายไอศกรีมเทียบกับพื้นดิน",
+          unit: "หน่วย: เมตรต่อวินาที (m/s)"
+        },
+        en: {
+          title: "Source Velocity (v_s)",
+          desc: "Speed and direction of the ice cream cart relative to the ground.",
+          unit: "Unit: meters per second (m/s)"
+        }
+      },
+      vo: {
+        th: {
+          title: "ความเร็วของผู้ฟัง (v_o)",
+          desc: "อัตราเร็วและทิศทางการเคลื่อนที่ของเด็กผู้หญิงเทียบกับพื้นดิน",
+          unit: "หน่วย: เมตรต่อวินาที (m/s)"
+        },
+        en: {
+          title: "Observer Velocity (v_o)",
+          desc: "Speed and direction of the girl listener relative to the ground.",
+          unit: "Unit: meters per second (m/s)"
+        }
+      },
+      dx: {
+        th: {
+          title: "การกระจัดสัมพัทธ์ (Δx)",
+          desc: "ระยะห่างตามแนวแกนนอนระหว่างตำแหน่งของรถขายไอศกรีมและผู้ฟัง เมื่อพบกันพอดี Δx = 0",
+          unit: "หน่วย: เมตร (m)"
+        },
+        en: {
+          title: "Relative Displacement (Δx)",
+          desc: "Horizontal displacement between the ice cream cart and the listener. Equals 0 m when meeting.",
+          unit: "Unit: meters (m)"
+        }
+      },
+      lambda: {
+        th: {
+          title: "ความยาวคลื่นเสียงที่ผู้ฟังได้ยิน (λ')",
+          desc: "ระยะห่างระหว่างหน้าคลื่นเสียงที่อยู่ติดกันในทิศทางด้านผู้ฟัง คลื่นจะอัดแน่นขึ้นเมื่อรถวิ่งเข้าหาผู้ฟัง",
+          unit: "หน่วย: เมตร (m)"
+        },
+        en: {
+          title: "Observed Wavelength (λ')",
+          desc: "Distance between consecutive wavefronts on the listener's side. Compressed when approaching.",
+          unit: "Unit: meters (m)"
+        }
+      }
+    };
+
+    /*************************************************************************
+     * 2. APPLICATION STATE & PHYSICS ENGINE
+     *************************************************************************/
+    const WORLD_WIDTH_METERS = 100;
+    const MARGIN_METERS = 6;
+
+    const state = {
+      lang: 'th',
+      isRunning: false,
+      isPaused: false,
+      fs: 500,          // Hz (250 - 1000)
+      vMode: 'direct',  // 'direct' | 'temp'
+      vDirect: 346,     // m/s
+      tempC: 25,        // °C
+      vSound: 346,      // m/s
+      vsMag: 20,        // m/s
+      vsDir: 1,         // -1 left, +1 right
+      voMag: 0,         // m/s
+      voDir: -1,        // -1 left, +1 right
+      xSource: 22,
+      xObserver: 76,
+      prevDiff: 54,
+      isCoincident: false,
+      fo: 500,
+      lambdaApparent: 0.692,
+      wavefronts: [],
+      waveEmitTimer: 0,
+      wheelAngle: 0,
+      walkPhase: 0,
+      audioMode: null,  // null | 'source' | 'observer'
+      isAudioMuted: false,
+      lastTimestamp: null
+    };
+
+    function getSpeedOfSound() {
+      if (state.vMode === 'temp') {
+        const t = isNaN(state.tempC) ? 25 : state.tempC;
+        return 331 + 0.6 * t;
+      }
+      return state.vDirect;
+    }
+
+    function computeDopplerPhysics() {
+      state.vSound = getSpeedOfSound();
+      const v = state.vSound;
+      const vsSigned = state.vsMag * state.vsDir;
+      const voSigned = state.voMag * state.voDir;
+
+      const rawDiff = state.xObserver - state.xSource;
+      const absDiff = Math.abs(rawDiff);
+
+      // Detect exact coincidence or frame crossover
+      const crossedOver = (state.prevDiff > 0 && rawDiff <= 0) || (state.prevDiff < 0 && rawDiff >= 0);
+      if (absDiff <= 0.45 || (state.isRunning && crossedOver)) {
+        if (crossedOver && absDiff > 0.45) {
+          const mid = (state.xSource + state.xObserver) * 0.5;
+          state.xSource = mid;
+          state.xObserver = mid;
+        }
+        state.isCoincident = true;
+        state.fo = state.fs;
+        state.lambdaApparent = v / state.fs;
+        state.prevDiff = 0;
+        return;
+      }
+
+      state.isCoincident = false;
+      state.prevDiff = rawDiff;
+
+      const dirStoO = rawDiff > 0 ? 1 : -1;
+      const vsToward = vsSigned * dirStoO;
+      const voToward = -voSigned * dirStoO;
+
+      const denom = Math.max(10, v - vsToward);
+      const numer = Math.max(0, v + voToward);
+      state.fo = state.fs * (numer / denom);
+      state.lambdaApparent = denom / state.fs;
+    }
+
+    /*************************************************************************
+     * 3. WEB AUDIO API SYNTHESIZER (WITH TEMPORARY MUTE / UNMUTE)
+     *************************************************************************/
+    let audioCtx = null;
+    let oscillator = null;
+    let gainNode = null;
+
+    function stopAudio() {
+      state.audioMode = null;
+      state.isAudioMuted = false;
+      if (oscillator) {
+        try {
+          oscillator.stop();
+          oscillator.disconnect();
+        } catch (e) {}
+        oscillator = null;
+      }
+      if (gainNode) {
+        try {
+          gainNode.disconnect();
+        } catch (e) {}
+        gainNode = null;
+      }
+      updateAudioButtonsUI();
+    }
+
+    function toggleAudio(mode) {
+      if (state.audioMode === mode) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      state.audioMode = mode;
+      state.isAudioMuted = false;
+
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      oscillator = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+
+      oscillator.type = 'triangle';
+      const targetFreq = mode === 'source' ? state.fs : state.fo;
+      oscillator.frequency.setValueAtTime(targetFreq, audioCtx.currentTime);
+
+      gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.06);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      oscillator.start();
+
+      updateAudioButtonsUI();
+    }
+
+    function toggleAudioMute() {
+      if (!state.audioMode || !gainNode || !audioCtx) return;
+      state.isAudioMuted = !state.isAudioMuted;
+
+      const now = audioCtx.currentTime;
+      gainNode.gain.cancelScheduledValues(now);
+      if (state.isAudioMuted) {
+        gainNode.gain.setTargetAtTime(0.0001, now, 0.02);
+      } else {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        gainNode.gain.setTargetAtTime(0.14, now, 0.03);
+      }
+
+      updateAudioButtonsUI();
+    }
+
+    function syncAudioFrequency() {
+      if (oscillator && audioCtx && state.audioMode) {
+        const targetFreq = state.audioMode === 'source' ? state.fs : state.fo;
+        oscillator.frequency.setTargetAtTime(targetFreq, audioCtx.currentTime, 0.03);
+      }
+    }
+
+    function updateAudioButtonsUI() {
+      const t = I18N[state.lang];
+      const btnS = document.getElementById('btnAudioSource');
+      const btnO = document.getElementById('btnAudioObserver');
+      const btnMute = document.getElementById('btnAudioMute');
+      const iconMute = document.getElementById('iconAudioMute');
+      const txtMute = document.getElementById('txtBtnAudioMute');
+
+      btnS.classList.toggle('playing', state.audioMode === 'source');
+      btnO.classList.toggle('playing', state.audioMode === 'observer');
+
+      btnMute.disabled = !state.audioMode;
+      btnMute.classList.toggle('muted', state.isAudioMuted);
+
+      if (state.isAudioMuted) {
+        iconMute.textContent = '🔊';
+        txtMute.textContent = t.btnAudioUnmute;
+      } else {
+        iconMute.textContent = '🔇';
+        txtMute.textContent = t.btnAudioMute;
+      }
+    }
+
+    /*************************************************************************
+     * 4. CANVAS RENDERING (ICE CREAM CART & GIRL LISTENER)
+     *************************************************************************/
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawScene();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function metersToPx(m, width) {
+      return (m / WORLD_WIDTH_METERS) * width;
+    }
+
+    function drawIceCreamCart(ctx, x, groundY, facingDir, wheelAngle) {
+      ctx.save();
+      ctx.translate(x, groundY);
+      if (facingDir === 1) {
+        ctx.scale(-1, 1);
+      }
+
+      const scale = 0.62;
+      ctx.scale(scale, scale);
+
+      // Shadow under cart
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 92, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Driver
+      ctx.fillStyle = '#9ca3af';
+      ctx.beginPath();
+      ctx.roundRect(-34, -125, 34, 52, 12);
+      ctx.fill();
+      ctx.strokeStyle = '#4b5563';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Arm
+      ctx.fillStyle = '#9ca3af';
+      ctx.beginPath();
+      ctx.moveTo(-25, -115);
+      ctx.lineTo(-62, -96);
+      ctx.lineTo(-56, -86);
+      ctx.lineTo(-20, -102);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Hand
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(-62, -91, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(-24, -142, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.arc(-20, -146, 16, -Math.PI * 0.6, Math.PI * 0.55);
+      ctx.fill();
+
+      // Sunglasses
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(-39, -146, 14, 8, 3);
+      ctx.fill();
+
+      // Front Scooter Column
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.moveTo(-82, -24);
+      ctx.lineTo(-62, -95);
+      ctx.lineTo(-48, -92);
+      ctx.lineTo(-64, -22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Headlight
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(-74, -56, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(-76, -56, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Red Ice Cream Cooler Box
+      const boxGrad = ctx.createLinearGradient(0, -85, 0, -18);
+      boxGrad.addColorStop(0, '#ef4444');
+      boxGrad.addColorStop(1, '#b91c1c');
+      ctx.fillStyle = boxGrad;
+      ctx.beginPath();
+      ctx.roundRect(-42, -82, 126, 62, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Canopy Poles
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-26, -80);
+      ctx.quadraticCurveTo(-20, -135, -30, -182);
+      ctx.moveTo(74, -80);
+      ctx.quadraticCurveTo(86, -135, 74, -182);
+      ctx.stroke();
+
+      // Red Canopy Roof
+      const roofGrad = ctx.createLinearGradient(0, -218, 0, -178);
+      roofGrad.addColorStop(0, '#f87171');
+      roofGrad.addColorStop(1, '#dc2626');
+      ctx.fillStyle = roofGrad;
+      ctx.beginPath();
+      ctx.moveTo(-88, -182);
+      ctx.quadraticCurveTo(10, -230, 88, -184);
+      ctx.quadraticCurveTo(0, -176, -88, -182);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#991b1b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Roof Ice Cream Sign
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(82, -206, 18, 0, Math.PI * 2);
+      ctx.arc(68, -222, 9, 0, Math.PI * 2);
+      ctx.arc(96, -220, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Popsicle Icon & GUNGGING Badge
+      ctx.save();
+      ctx.translate(18, -52);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(-3, 8, 6, 14);
+      ctx.fillStyle = '#fdba74';
+      ctx.beginPath();
+      ctx.roundRect(-11, -14, 22, 24, 9);
+      ctx.fill();
+      if (facingDir === 1) {
+        ctx.scale(-1, 1);
+      }
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GUNGGING', 0, 12);
+      ctx.restore();
+
+      // Rotating Wheels
+      drawWheel(ctx, -68, -20, 20, wheelAngle);
+      drawWheel(ctx, 48, -22, 22, wheelAngle);
+
+      ctx.restore();
+    }
+
+    function drawWheel(ctx, cx, cy, r, angle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * -r * 0.5, Math.sin(a) * -r * 0.5);
+        ctx.lineTo(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawGirlListener(ctx, x, groundY, facingDir, walkPhase, isMoving) {
+      ctx.save();
+      ctx.translate(x, groundY);
+      if (facingDir === -1) {
+        ctx.scale(-1, 1);
+      }
+
+      const scale = 0.58;
+      ctx.scale(scale, scale);
+
+      const swing = isMoving ? Math.sin(walkPhase) * 0.38 : 0;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 28, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Back Leg + Red Sneaker
+      ctx.save();
+      ctx.translate(-2, -62);
+      ctx.rotate(-swing);
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillRect(-7, 0, 14, 48);
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.roundRect(-8, 44, 28, 16, 6);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-8, 57, 28, 4);
+      ctx.restore();
+
+      // Front Leg + Red Sneaker
+      ctx.save();
+      ctx.translate(4, -62);
+      ctx.rotate(swing);
+      ctx.fillStyle = '#ffedd5';
+      ctx.fillRect(-7, 0, 14, 48);
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.roundRect(-8, 44, 29, 16, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 55);
+      ctx.lineTo(12, 47);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-8, 57, 29, 4);
+      ctx.restore();
+
+      // Navy Blue Shorts
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.roundRect(-16, -86, 34, 30, 6);
+      ctx.fill();
+
+      // White T-Shirt
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(-17, -138, 36, 56, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Yellow Collar
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-8, -138);
+      ctx.lineTo(12, -134);
+      ctx.stroke();
+
+      // Cute Orange Tiger/Bear Plush
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.arc(16, -104, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(19, -103, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Black Sleeve & Arm
+      ctx.save();
+      ctx.translate(0, -132);
+      ctx.rotate(-swing * 0.6);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(-9, 0, 18, 22, 6);
+      ctx.fill();
+      ctx.fillStyle = '#ffedd5';
+      ctx.fillRect(-6, 20, 12, 28);
+      ctx.restore();
+
+      // Head
+      ctx.fillStyle = '#ffedd5';
+      ctx.beginPath();
+      ctx.arc(2, -162, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(16, -164, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair & Ponytail
+      ctx.fillStyle = '#1e1b18';
+      ctx.beginPath();
+      ctx.arc(-2, -165, 22, Math.PI * 0.65, Math.PI * 1.85);
+      ctx.fill();
+
+      // Orange Hair Tie
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.arc(-20, -162, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flowing Ponytail
+      ctx.fillStyle = '#1e1b18';
+      ctx.beginPath();
+      ctx.moveTo(-22, -162);
+      ctx.quadraticCurveTo(-36, -142, -32, -118);
+      ctx.quadraticCurveTo(-22, -134, -18, -158);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawScene() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w === 0 || h === 0) return;
+
+      const roadHeight = 54;
+      const groundY = h - roadHeight + 10;
+
+      // 1. Clean Light Sky Background
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h - roadHeight);
+      skyGrad.addColorStop(0, '#e0f2fe');
+      skyGrad.addColorStop(1, '#f8fafc');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h - roadHeight);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      drawCloud(ctx, w * 0.18, 46, 0.85);
+      drawCloud(ctx, w * 0.56, 36, 1.0);
+      drawCloud(ctx, w * 0.84, 54, 0.75);
+
+      // 2. Clean Road Surface (NO position numbers on road)
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(0, h - roadHeight, w, 6);
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(0, h - roadHeight + 6, w, roadHeight - 6);
+
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([22, 18]);
+      ctx.beginPath();
+      ctx.moveTo(0, h - roadHeight / 2 + 3);
+      ctx.lineTo(w, h - roadHeight / 2 + 3);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 3. Propagating Circular Sound Wavefronts
+      const speakerHeightOffset = 68;
+      for (let i = 0; i < state.wavefronts.length; i++) {
+        const wf = state.wavefronts[i];
+        const cx = metersToPx(wf.x0, w);
+        const cy = groundY - speakerHeightOffset;
+        const rPx = metersToPx(wf.radius, w);
+        const alpha = Math.max(0, 1 - wf.radius / 95);
+
+        if (alpha > 0.02 && rPx > 1) {
+          ctx.strokeStyle = `rgba(37, 99, 235, ${(alpha * 0.55).toFixed(3)})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // 4. Draw Ice Cream Cart (Source) & Girl (Observer)
+      const sxPx = metersToPx(state.xSource, w);
+      const oxPx = metersToPx(state.xObserver, w);
+
+      let obsFacing = state.voDir;
+      if (state.voMag === 0) {
+        obsFacing = state.xSource >= state.xObserver ? 1 : -1;
+      }
+
+      drawIceCreamCart(ctx, sxPx, groundY, state.vsDir, state.wheelAngle);
+      drawGirlListener(ctx, oxPx, groundY, obsFacing, state.walkPhase, state.isRunning && !state.isPaused && state.voMag > 0);
+
+      // 5. Velocity Vectors Above Characters
+      if (state.vsMag > 0) {
+        drawVelocityArrow(ctx, sxPx, groundY - 148, state.vsDir, `v_s = ${state.vsMag} m/s`, '#dc2626');
+      }
+      if (state.voMag > 0) {
+        drawVelocityArrow(ctx, oxPx, groundY - 125, state.voDir, `v_o = ${state.voMag} m/s`, '#059669');
+      }
+    }
+
+    function drawCloud(ctx, x, y, s) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.arc(20, -4, 26, 0, Math.PI * 2);
+      ctx.arc(44, 0, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawVelocityArrow(ctx, cx, y, dir, label, color) {
+      const len = 36 * dir;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+
+      ctx.beginPath();
+      ctx.moveTo(cx - len * 0.4, y);
+      ctx.lineTo(cx + len * 0.6, y);
+      ctx.stroke();
+
+      const tipX = cx + len * 0.6;
+      ctx.beginPath();
+      ctx.moveTo(tipX, y);
+      ctx.lineTo(tipX - 8 * dir, y - 5);
+      ctx.lineTo(tipX - 8 * dir, y + 5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = 'bold 12px Inter, Kanit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, cx, y - 9);
+      ctx.restore();
+    }
+
+    /*************************************************************************
+     * 5. ANIMATION LOOP (STOPS CLEANLY AT SCREEN EDGES WITHOUT WARNINGS)
+     *************************************************************************/
+    function simulationStep(timestamp) {
+      if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+      const dtReal = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
+      state.lastTimestamp = timestamp;
+
+      if (state.isRunning && !state.isPaused) {
+        const timeScale = 0.28;
+        const dtSim = dtReal * timeScale;
+
+        const nextSource = state.xSource + state.vsMag * state.vsDir * dtSim;
+        const nextObserver = state.xObserver + state.voMag * state.voDir * dtSim;
+
+        // Check viewport boundaries: stop simulation & audio immediately with no alert text
+        const hitLeftEdge = nextSource <= MARGIN_METERS || nextObserver <= MARGIN_METERS;
+        const hitRightEdge = nextSource >= (WORLD_WIDTH_METERS - MARGIN_METERS) || nextObserver >= (WORLD_WIDTH_METERS - MARGIN_METERS);
+
+        if (hitLeftEdge || hitRightEdge) {
+          state.xSource = Math.max(MARGIN_METERS, Math.min(WORLD_WIDTH_METERS - MARGIN_METERS, nextSource));
+          state.xObserver = Math.max(MARGIN_METERS, Math.min(WORLD_WIDTH_METERS - MARGIN_METERS, nextObserver));
+          computeDopplerPhysics();
+          updateUI();
+          drawScene();
+
+          state.isRunning = false;
+          state.isPaused = false;
+          stopAudio();
+          updatePlaybackButtons();
+          return;
+        }
+
+        state.xSource = nextSource;
+        state.xObserver = nextObserver;
+
+        state.wheelAngle += (state.vsMag * state.vsDir * dtSim) * 0.85;
+        if (state.voMag > 0) {
+          state.walkPhase += dtReal * (4 + state.voMag * 0.25);
+        }
+
+        const visualEmitInterval = Math.max(0.11, 0.36 - ((state.fs - 250) / 750) * 0.22);
+        state.waveEmitTimer += dtReal;
+        if (state.waveEmitTimer >= visualEmitInterval) {
+          state.waveEmitTimer = 0;
+          state.wavefronts.push({ x0: state.xSource, radius: 0 });
+        }
+
+        for (let i = state.wavefronts.length - 1; i >= 0; i--) {
+          state.wavefronts[i].radius += state.vSound * dtSim;
+          if (state.wavefronts[i].radius > 110) {
+            state.wavefronts.splice(i, 1);
+          }
+        }
+
+        computeDopplerPhysics();
+        syncAudioFrequency();
+        updateUI();
+        drawScene();
+      }
+
+      if (state.isRunning) {
+        requestAnimationFrame(simulationStep);
+      }
+    }
+
+    function startSimulation() {
+      if (state.isRunning && !state.isPaused) return;
+      if (state.isPaused) {
+        state.isPaused = false;
+        state.lastTimestamp = null;
+        updatePlaybackButtons();
+        requestAnimationFrame(simulationStep);
+        return;
+      }
+
+      if (
+        state.xSource <= MARGIN_METERS + 0.5 ||
+        state.xSource >= WORLD_WIDTH_METERS - MARGIN_METERS - 0.5 ||
+        state.xObserver <= MARGIN_METERS + 0.5 ||
+        state.xObserver >= WORLD_WIDTH_METERS - MARGIN_METERS - 0.5
+      ) {
+        resetPositionsOnly();
+      }
+
+      state.isRunning = true;
+      state.isPaused = false;
+      state.lastTimestamp = null;
+      if (state.wavefronts.length === 0) {
+        state.wavefronts.push({ x0: state.xSource, radius: 0 });
+      }
+      updatePlaybackButtons();
+      requestAnimationFrame(simulationStep);
+    }
+
+    function pauseSimulation() {
+      if (!state.isRunning || state.isPaused) return;
+      state.isPaused = true;
+      stopAudio();
+      updatePlaybackButtons();
+    }
+
+    function resetPositionsOnly() {
+      state.xSource = 22;
+      state.xObserver = 76;
+      state.prevDiff = state.xObserver - state.xSource;
+      state.isCoincident = false;
+      state.wavefronts = [];
+      state.waveEmitTimer = 0;
+      state.wheelAngle = 0;
+      state.walkPhase = 0;
+    }
+
+    function resetSimulation() {
+      state.isRunning = false;
+      state.isPaused = false;
+      stopAudio();
+      resetPositionsOnly();
+      computeDopplerPhysics();
+      updatePlaybackButtons();
+      updateUI();
+      drawScene();
+
+      generateQuizBank();
+      renderQuizCurrentQuestion();
+    }
+
+    function updatePlaybackButtons() {
+      const btnStart = document.getElementById('btnStart');
+      const btnPause = document.getElementById('btnPause');
+      btnStart.disabled = state.isRunning && !state.isPaused;
+      btnPause.disabled = !state.isRunning || state.isPaused;
+    }
+
+    /*************************************************************************
+     * 6. UI & LATEX RENDERING UPDATES
+     *************************************************************************/
+    function renderKaTeX(elementId, latexString) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (window.katex) {
+        try {
+          katex.render(latexString, el, { throwOnError: false, displayMode: false });
+        } catch (e) {
+          el.textContent = latexString;
+        }
+      } else {
+        el.textContent = latexString;
+      }
+    }
+
+    function updateUI() {
+      const t = I18N[state.lang];
+      const v = state.vSound;
+      const fs = state.fs;
+      const fo = state.fo;
+      const dx = state.isCoincident ? 0 : Math.abs(state.xObserver - state.xSource);
+
+      document.getElementById('badgeFs').textContent = `${fs} Hz`;
+      document.getElementById('badgeV').textContent = `${v.toFixed(1)} m/s`;
+      document.getElementById('badgeVs').textContent = `${state.vsMag} m/s`;
+      document.getElementById('badgeVo').textContent = `${state.voMag} m/s`;
+
+      document.getElementById('valFsDisplay').textContent = `${fs.toFixed(1)} Hz`;
+      document.getElementById('valFoDisplay').textContent = `${fo.toFixed(1)} Hz`;
+      document.getElementById('valDxDisplay').textContent = `${dx.toFixed(1)} m`;
+      document.getElementById('valLambdaDisplay').textContent = `${state.lambdaApparent.toFixed(3)} m`;
+
+      document.getElementById('hudFoCard').classList.toggle('highlight-meet', state.isCoincident);
+      document.getElementById('hudDxCard').classList.toggle('highlight-meet', state.isCoincident);
+
+      // Update Signed Speeds & Rationale Box (before frequency/wavelength calculations)
+      document.getElementById('valSignV').textContent = `+${v.toFixed(1)} m/s`;
+      document.getElementById('reasonSignV').textContent = t.reasonV;
+
+      if (state.isCoincident) {
+        document.getElementById('valSignVs').textContent = `${state.vsMag === 0 ? '0' : '±' + state.vsMag} m/s`;
+        document.getElementById('reasonSignVs').textContent = t.reasonMeet;
+        document.getElementById('valSignVo').textContent = `${state.voMag === 0 ? '0' : '±' + state.voMag} m/s`;
+        document.getElementById('reasonSignVo').textContent = t.reasonMeet;
+      } else {
+        const rawDiff = state.xObserver - state.xSource;
+        const dirStoO = rawDiff > 0 ? 1 : -1;
+        const vsToward = state.vsMag * state.vsDir * dirStoO;
+        const voToward = -state.voMag * state.voDir * dirStoO;
+
+        // Source signed substitution in denominator (v - vsToward)
+        if (state.vsMag === 0) {
+          document.getElementById('valSignVs').textContent = `0 m/s`;
+          document.getElementById('reasonSignVs').textContent = t.reasonVsZero;
+        } else if (vsToward > 0) {
+          document.getElementById('valSignVs').textContent = `-${state.vsMag} m/s`;
+          document.getElementById('reasonSignVs').textContent = t.reasonVsToward;
+        } else {
+          document.getElementById('valSignVs').textContent = `+${state.vsMag} m/s`;
+          document.getElementById('reasonSignVs').textContent = t.reasonVsAway;
+        }
+
+        // Observer signed substitution in numerator (v + voToward)
+        if (state.voMag === 0) {
+          document.getElementById('valSignVo').textContent = `0 m/s`;
+          document.getElementById('reasonSignVo').textContent = t.reasonVoZero;
+        } else if (voToward > 0) {
+          document.getElementById('valSignVo').textContent = `+${state.voMag} m/s`;
+          document.getElementById('reasonSignVo').textContent = t.reasonVoToward;
+        } else {
+          document.getElementById('valSignVo').textContent = `-${state.voMag} m/s`;
+          document.getElementById('reasonSignVo').textContent = t.reasonVoAway;
+        }
+      }
+
+      if (state.vMode === 'temp') {
+        const T = isNaN(state.tempC) ? 25 : state.tempC;
+        renderKaTeX('latexTempFormula', `v = 331 + 0.6T`);
+        renderKaTeX('latexTempSubstituted', `v = 331 + 0.6(${T}) = ${v.toFixed(1)}\\text{ m/s}`);
+      }
+
+      renderKaTeX('latexDopplerGeneral', `f_o = f_s \\left( \\frac{v \\pm v_o}{v \\mp v_s} \\right)`);
+
+      if (state.isCoincident) {
+        renderKaTeX(
+          'latexDopplerSub',
+          `\\Delta x = 0\\text{ m} \\implies f_o = f_s = ${fs.toFixed(1)}\\text{ Hz}`
+        );
+      } else {
+        const rawDiff = state.xObserver - state.xSource;
+        const dirStoO = rawDiff > 0 ? 1 : -1;
+        const vsToward = state.vsMag * state.vsDir * dirStoO;
+        const voToward = -state.voMag * state.voDir * dirStoO;
+
+        const signVo = voToward >= 0 ? `+ ${Math.abs(voToward)}` : `- ${Math.abs(voToward)}`;
+        const signVs = vsToward >= 0 ? `- ${Math.abs(vsToward)}` : `+ ${Math.abs(vsToward)}`;
+
+        renderKaTeX(
+          'latexDopplerSub',
+          `f_o = ${fs} \\left( \\frac{${v.toFixed(1)} ${signVo}}{${v.toFixed(1)} ${signVs}} \\right) = ${fo.toFixed(1)}\\text{ Hz}`
+        );
+      }
+
+      renderKaTeX('latexLambdaGeneral', `\\lambda' = \\frac{v \\mp v_s}{f_s}`);
+      if (state.isCoincident) {
+        renderKaTeX(
+          'latexLambdaSub',
+          `\\lambda' = \\frac{${v.toFixed(1)}}{${fs}} = ${state.lambdaApparent.toFixed(3)}\\text{ m}`
+        );
+      } else {
+        const rawDiff = state.xObserver - state.xSource;
+        const dirStoO = rawDiff > 0 ? 1 : -1;
+        const vsToward = state.vsMag * state.vsDir * dirStoO;
+        const signVs = vsToward >= 0 ? `- ${Math.abs(vsToward)}` : `+ ${Math.abs(vsToward)}`;
+        renderKaTeX(
+          'latexLambdaSub',
+          `\\lambda' = \\frac{${v.toFixed(1)} ${signVs}}{${fs}} = ${state.lambdaApparent.toFixed(3)}\\text{ m}`
+        );
+      }
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.getElementById('txtCourseTitle').textContent = t.courseTitle;
+      document.getElementById('txtInstructorLabel').textContent = t.instructorLabel;
+      document.getElementById('txtInstructorName').textContent = t.instructorName;
+      document.getElementById('txtInstitution').textContent = t.institution;
+      document.getElementById('txtAppTitle').textContent = t.appTitle;
+      document.getElementById('txtAppSubtitle').textContent = t.appSubtitle;
+
+      const quizSec = document.getElementById('quizSection');
+      document.getElementById('txtBtnQuiz').textContent = quizSec.classList.contains('visible')
+        ? t.btnQuizClose
+        : t.btnQuiz;
+
+      document.getElementById('txtLangSwitch').textContent = t.langSwitch;
+      document.getElementById('txtSimCardTitle').textContent = t.simCardTitle;
+      document.getElementById('txtBtnStart').textContent = t.btnStart;
+      document.getElementById('txtBtnPause').textContent = t.btnPause;
+      document.getElementById('txtBtnReset').textContent = t.btnReset;
+      document.getElementById('txtHudFs').textContent = t.hudFs;
+      document.getElementById('txtHudFo').textContent = t.hudFo;
+      document.getElementById('txtHudDx').textContent = t.hudDx;
+      document.getElementById('txtHudLambda').textContent = t.hudLambda;
+      document.getElementById('txtAudioLabel').textContent = t.audioLabel;
+      document.getElementById('txtBtnSoundFs').textContent = t.btnSoundFs;
+      document.getElementById('txtBtnSoundFo').textContent = t.btnSoundFo;
+      updateAudioButtonsUI();
+
+      document.getElementById('txtFormulaCardTitle').textContent = t.formulaCardTitle;
+      document.getElementById('txtVelocitySignTitle').textContent = t.velocitySignTitle;
+      document.getElementById('txtSignLabelV').textContent = t.signLabelV;
+      document.getElementById('txtSignLabelVs').textContent = t.signLabelVs;
+      document.getElementById('txtSignLabelVo').textContent = t.signLabelVo;
+      document.getElementById('txtDopplerEqTitle').textContent = t.dopplerEqTitle;
+      document.getElementById('txtWaveEqTitle').textContent = t.waveEqTitle;
+      document.getElementById('txtControlsTitle').textContent = t.controlsTitle;
+      document.getElementById('txtCtrlFs').textContent = t.ctrlFs;
+      document.getElementById('txtCtrlV').textContent = t.ctrlV;
+      document.getElementById('txtModeDirect').textContent = t.modeDirect;
+      document.getElementById('txtModeTemp').textContent = t.modeTemp;
+      document.getElementById('txtTempInputLabel').textContent = t.tempInputLabel;
+      document.getElementById('txtCtrlVs').textContent = t.ctrlVs;
+      document.getElementById('txtVsLeft').textContent = t.vsLeft;
+      document.getElementById('txtVsRight').textContent = t.vsRight;
+      document.getElementById('txtCtrlVo').textContent = t.ctrlVo;
+      document.getElementById('txtVoLeft').textContent = t.voLeft;
+      document.getElementById('txtVoRight').textContent = t.voRight;
+      document.getElementById('txtPresetLabel').textContent = t.presetLabel;
+
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      presetBtns.forEach((btn, idx) => {
+        if (t.presets[idx]) btn.textContent = t.presets[idx];
+      });
+
+      document.getElementById('txtQuizSectionTitle').textContent = t.quizSectionTitle;
+      document.getElementById('txtBtnNewQuestions').textContent = t.btnNewQuestions;
+      document.getElementById('txtBtnCancelQuizTop').textContent = t.btnCancelQuiz;
+      document.getElementById('txtBtnCancelQuizBottom').textContent = t.btnCancelQuiz;
+      document.getElementById('txtBtnCloseResult').textContent = t.btnCloseResult;
+      document.getElementById('txtBtnPrev').textContent = t.btnPrev;
+      document.getElementById('txtBtnNext').textContent = t.btnNext;
+      document.getElementById('txtBtnEvaluate').textContent = t.btnEvaluate;
+      document.getElementById('txtScoreHeading').textContent = t.scoreHeading;
+      document.getElementById('txtBtnRetake').textContent = t.btnRetake;
+
+      renderQuizCurrentQuestion();
+      if (quizState.isSubmitted) {
+        renderQuizEvaluation();
+      }
+    }
+
+    /*************************************************************************
+     * 7. VARIABLE HOVER TOOLTIPS
+     *************************************************************************/
+    const tooltipEl = document.getElementById('floatingTooltip');
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('.var-tip');
+      if (!target) return;
+      const key = target.dataset.var;
+      const info = VAR_TOOLTIPS[key]?.[state.lang];
+      if (!info) return;
+
+      document.getElementById('tipTitle').textContent = info.title;
+      document.getElementById('tipDesc').textContent = info.desc;
+      document.getElementById('tipUnit').textContent = info.unit;
+      tooltipEl.style.display = 'block';
+      positionTooltip(e);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (tooltipEl.style.display === 'block') {
+        positionTooltip(e);
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.var-tip')) {
+        tooltipEl.style.display = 'none';
+      }
+    });
+
+    function positionTooltip(e) {
+      const pad = 14;
+      const rect = tooltipEl.getBoundingClientRect();
+      let left = e.clientX + pad;
+      let top = e.clientY + pad;
+
+      if (left + rect.width > window.innerWidth - 10) {
+        left = e.clientX - rect.width - pad;
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = e.clientY - rect.height - pad;
+      }
+      tooltipEl.style.left = `${Math.max(8, left)}px`;
+      tooltipEl.style.top = `${Math.max(8, top)}px`;
+    }
+
+    /*************************************************************************
+     * 8. RANDOMIZED 5-QUESTION MULTIPLE-CHOICE QUIZ SYSTEM
+     *************************************************************************/
+    const quizState = {
+      questions: [],
+      currentIndex: 0,
+      userAnswers: [null, null, null, null, null],
+      isSubmitted: false
+    };
+
+    function randInt(min, max, step = 1) {
+      const count = Math.floor((max - min) / step) + 1;
+      return min + Math.floor(Math.random() * count) * step;
+    }
+
+    function shuffleChoices(correctVal, distractors, unit = 'Hz', decimals = 1) {
+      const rawSet = [correctVal, ...distractors];
+      const unique = [];
+      for (const val of rawSet) {
+        const formatted = Number(val).toFixed(decimals);
+        if (!unique.some((u) => u.formatted === formatted)) {
+          unique.push({ value: Number(val), formatted });
+        }
+      }
+      while (unique.length < 4) {
+        const extra = correctVal + (unique.length * 17 + 9);
+        const formatted = Number(extra).toFixed(decimals);
+        if (!unique.some((u) => u.formatted === formatted)) {
+          unique.push({ value: Number(extra), formatted });
+        }
+      }
+      for (let i = unique.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unique[i], unique[j]] = [unique[j], unique[i]];
+      }
+      const correctIdx = unique.findIndex((item) => item.formatted === Number(correctVal).toFixed(decimals));
+      return {
+        options: unique.map((u) => `${u.formatted} ${unit}`),
+        correctIndex: correctIdx
+      };
+    }
+
+    function generateQuizBank() {
+      quizState.currentIndex = 0;
+      quizState.userAnswers = [null, null, null, null, null];
+      quizState.isSubmitted = false;
+
+      // Q1: Source moving toward stationary observer
+      const fs1 = randInt(400, 800, 50);
+      const vs1 = randInt(15, 35, 5);
+      const v1 = 345;
+      const fo1 = fs1 * (v1 / (v1 - vs1));
+      const wrong1a = fs1 * (v1 / (v1 + vs1));
+      const wrong1b = fs1 * ((v1 - vs1) / v1);
+      const wrong1c = fs1 + vs1;
+      const q1Choices = shuffleChoices(fo1, [wrong1a, wrong1b, wrong1c], 'Hz', 1);
+
+      // Q2: Source moving away from stationary observer
+      const fs2 = randInt(450, 900, 50);
+      const vs2 = randInt(15, 40, 5);
+      const v2 = 340;
+      const fo2 = fs2 * (v2 / (v2 + vs2));
+      const wrong2a = fs2 * (v2 / (v2 - vs2));
+      const wrong2b = fs2 * ((v2 + vs2) / v2);
+      const wrong2c = fs2 - vs2;
+      const q2Choices = shuffleChoices(fo2, [wrong2a, wrong2b, wrong2c], 'Hz', 1);
+
+      // Q3: Speed of sound from air temperature T, then Doppler frequency
+      const temp3 = randInt(15, 35, 5);
+      const v3 = 331 + 0.6 * temp3;
+      const fs3 = randInt(500, 800, 100);
+      const vo3 = randInt(5, 15, 5);
+      const fo3 = fs3 * ((v3 + vo3) / v3);
+      const wrong3a = fs3 * ((v3 - vo3) / v3);
+      const wrong3b = fs3 * (v3 / (v3 - vo3));
+      const wrong3c = fs3 * ((331 + vo3) / 331);
+      const q3Choices = shuffleChoices(fo3, [wrong3a, wrong3b, wrong3c], 'Hz', 1);
+
+      // Q4: Both moving toward each other
+      const fs4 = randInt(400, 700, 50);
+      const vs4 = randInt(15, 30, 5);
+      const vo4 = randInt(5, 15, 5);
+      const v4 = 340;
+      const fo4 = fs4 * ((v4 + vo4) / (v4 - vs4));
+      const wrong4a = fs4 * ((v4 - vo4) / (v4 + vs4));
+      const wrong4b = fs4 * ((v4 - vo4) / (v4 - vs4));
+      const wrong4c = fs4 * ((v4 + vo4) / (v4 + vs4));
+      const q4Choices = shuffleChoices(fo4, [wrong4a, wrong4b, wrong4c], 'Hz', 1);
+
+      // Q5: Coincident position (Δx = 0)
+      const fs5 = randInt(300, 950, 50);
+      const vs5 = randInt(10, 30, 5);
+      const q5Choices = shuffleChoices(
+        fs5,
+        [fs5 * (346 / (346 - vs5)), fs5 * (346 / (346 + vs5)), 0],
+        'Hz',
+        1
+      );
+
+      quizState.questions = [
+        {
+          q: {
+            th: `รถขายไอศกรีมเปิดเพลงความถี่ ${fs1} Hz วิ่งเข้าหาเด็กผู้หญิงที่ยืนอยู่นิ่งด้วยอัตราเร็ว ${vs1} m/s กำหนดให้อัตราเร็วเสียงในอากาศเท่ากับ ${v1} m/s เด็กผู้หญิงจะได้ยินเสียงความถี่กี่เฮิรตซ์`,
+            en: `An ice cream cart emits a ${fs1} Hz tone while moving toward a stationary girl at ${vs1} m/s. If the speed of sound in air is ${v1} m/s, what frequency does the girl hear?`
+          },
+          options: q1Choices.options,
+          correctIndex: q1Choices.correctIndex,
+          explanation: {
+            th: `เมื่อแหล่งกำเนิดเสียงเคลื่อนที่เข้าหาผู้ฟังที่อยู่นิ่ง (v_o = 0) ใช้เครื่องหมายลบที่ตัวส่วน: $$f_o = f_s \\left(\\frac{v}{v - v_s}\\right) = ${fs1} \\left(\\frac{${v1}}{${v1} - ${vs1}}\\right) = ${fo1.toFixed(1)}\\text{ Hz}$$`,
+            en: `When the source approaches a stationary observer (v_o = 0), use minus in the denominator: $$f_o = f_s \\left(\\frac{v}{v - v_s}\\right) = ${fs1} \\left(\\frac{${v1}}{${v1} - ${vs1}}\\right) = ${fo1.toFixed(1)}\\text{ Hz}$$`
+          }
+        },
+        {
+          q: {
+            th: `รถขายไอศกรีมปล่อยเสียงความถี่ ${fs2} Hz กำลังวิ่งหนีออกจากเด็กผู้หญิงที่ยืนอยู่นิ่งด้วยอัตราเร็ว ${vs2} m/s หากอัตราเร็วเสียงในอากาศเท่ากับ ${v2} m/s ความถี่ที่เด็กผู้หญิงได้ยินเป็นเท่าใด`,
+            en: `An ice cream cart emitting ${fs2} Hz moves away from a stationary girl at ${vs2} m/s. Given the speed of sound is ${v2} m/s, what is the observed frequency?`
+          },
+          options: q2Choices.options,
+          correctIndex: q2Choices.correctIndex,
+          explanation: {
+            th: `เมื่อแหล่งกำเนิดเสียงเคลื่อนที่ออกจากผู้ฟังที่อยู่นิ่ง (v_o = 0) ใช้เครื่องหมายบวกที่ตัวส่วน: $$f_o = f_s \\left(\\frac{v}{v + v_s}\\right) = ${fs2} \\left(\\frac{${v2}}{${v2} + ${vs2}}\\right) = ${fo2.toFixed(1)}\\text{ Hz}$$`,
+            en: `When the source recedes from a stationary observer (v_o = 0), use plus in the denominator: $$f_o = f_s \\left(\\frac{v}{v + v_s}\\right) = ${fs2} \\left(\\frac{${v2}}{${v2} + ${vs2}}\\right) = ${fo2.toFixed(1)}\\text{ Hz}$$`
+          }
+        },
+        {
+          q: {
+            th: `ในวันที่อากาศมีอุณหภูมิ ${temp3}°C รถขายไอศกรีมจอดเปิดเสียงความถี่ ${fs3} Hz เด็กผู้หญิงวิ่งตรงเข้าหารถด้วยอัตราเร็ว ${vo3} m/s เธอจะได้ยินเสียงความถี่เท่าใด`,
+            en: `On a day when air temperature is ${temp3}°C, a parked ice cream cart emits ${fs3} Hz. A girl runs toward the cart at ${vo3} m/s. What frequency does she hear?`
+          },
+          options: q3Choices.options,
+          correctIndex: q3Choices.correctIndex,
+          explanation: {
+            th: `ขั้นที่ 1 หาอัตราเร็วเสียงในอากาศ: $$v = 331 + 0.6T = 331 + 0.6(${temp3}) = ${v3.toFixed(1)}\\text{ m/s}$$ ขั้นที่ 2 คำนวณความถี่ที่ผู้ฟังได้ยิน (v_s = 0): $$f_o = f_s \\left(\\frac{v + v_o}{v}\\right) = ${fs3} \\left(\\frac{${v3.toFixed(1)} + ${vo3}}{${v3.toFixed(1)}}\\right) = ${fo3.toFixed(1)}\\text{ Hz}$$`,
+            en: `Step 1 Find speed of sound: $$v = 331 + 0.6T = 331 + 0.6(${temp3}) = ${v3.toFixed(1)}\\text{ m/s}$$ Step 2 Compute observed frequency (v_s = 0): $$f_o = f_s \\left(\\frac{v + v_o}{v}\\right) = ${fs3} \\left(\\frac{${v3.toFixed(1)} + ${vo3}}{${v3.toFixed(1)}}\\right) = ${fo3.toFixed(1)}\\text{ Hz}$$`
+          }
+        },
+        {
+          q: {
+            th: `รถขายไอศกรีมความถี่ ${fs4} Hz วิ่งด้วยอัตราเร็ว ${vs4} m/s และเด็กผู้หญิงวิ่งสวนเข้าหารถด้วยอัตราเร็ว ${vo4} m/s กำหนดอัตราเร็วเสียงในอากาศ ${v4} m/s ความถี่ที่เด็กผู้หญิงได้ยินคือข้อใด`,
+            en: `An ice cream cart (${fs4} Hz) moves at ${vs4} m/s toward a girl who is running toward the cart at ${vo4} m/s. If speed of sound is ${v4} m/s, what frequency does she hear?`
+          },
+          options: q4Choices.options,
+          correctIndex: q4Choices.correctIndex,
+          explanation: {
+            th: `ต่างฝ่ายต่างเคลื่อนที่เข้าหากัน ความถี่ปรากฏจะสูงขึ้นมาก: $$f_o = f_s \\left(\\frac{v + v_o}{v - v_s}\\right) = ${fs4} \\left(\\frac{${v4} + ${vo4}}{${v4} - ${vs4}}\\right) = ${fo4.toFixed(1)}\\text{ Hz}$$`,
+            en: `Both move toward each other, increasing the observed frequency: $$f_o = f_s \\left(\\frac{v + v_o}{v - v_s}\\right) = ${fs4} \\left(\\frac{${v4} + ${vo4}}{${v4} - ${vs4}}\\right) = ${fo4.toFixed(1)}\\text{ Hz}$$`
+          }
+        },
+        {
+          q: {
+            th: `ขณะที่รถขายไอศกรีมซึ่งเปิดเสียงความถี่ ${fs5} Hz วิ่งด้วยอัตราเร็ว ${vs5} m/s ผ่านตำแหน่งเดียวกับเด็กผู้หญิงพอดี (การกระจัดสัมพัทธ์ Δx = 0) เด็กผู้หญิงจะได้ยินเสียงความถี่เท่าใด`,
+            en: `At the exact instant an ice cream cart (${fs5} Hz, moving at ${vs5} m/s) passes the exact position of the girl (relative displacement Δx = 0), what frequency does she hear?`
+          },
+          options: q5Choices.options,
+          correctIndex: q5Choices.correctIndex,
+          explanation: {
+            th: `ณ ตำแหน่งที่ผู้ฟังและแหล่งกำเนิดเสียงพบกันพอดี การกระจัดสัมพัทธ์มีค่าเป็นศูนย์ (\\Delta x = 0) ทำให้ความถี่ที่ผู้ฟังได้ยินเท่ากับความถี่ของแหล่งกำเนิดเสียงพอดี: $$f_o = f_s = ${fs5.toFixed(1)}\\text{ Hz}$$`,
+            en: `At the exact coincidence point (\\Delta x = 0), the observed frequency equals the source frequency: $$f_o = f_s = ${fs5.toFixed(1)}\\text{ Hz}$$`
+          }
+        }
+      ];
+
+      document.getElementById('quizActiveContainer').style.display = 'block';
+      document.getElementById('quizResultContainer').style.display = 'none';
+    }
+
+    function renderQuizCurrentQuestion() {
+      const idx = quizState.currentIndex;
+      const item = quizState.questions[idx];
+      if (!item) return;
+
+      const lang = state.lang;
+      const counterText = lang === 'th' ? `ข้อที่ ${idx + 1} จาก 5` : `Question ${idx + 1} of 5`;
+      document.getElementById('txtQuestionCounter').textContent = counterText;
+
+      const dotsEl = document.getElementById('quizDots');
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'quiz-dot';
+        if (i === idx) dot.classList.add('current');
+        if (quizState.userAnswers[i] !== null) dot.classList.add('answered');
+        dot.textContent = i + 1;
+        const maxUnlocked = quizState.userAnswers.findIndex((a) => a === null);
+        const limit = maxUnlocked === -1 ? 4 : maxUnlocked;
+        dot.disabled = i > limit;
+        dot.addEventListener('click', () => {
+          quizState.currentIndex = i;
+          renderQuizCurrentQuestion();
+        });
+        dotsEl.appendChild(dot);
+      }
+
+      document.getElementById('quizQuestionText').textContent = `${idx + 1}. ${item.q[lang]}`;
+
+      const optionsEl = document.getElementById('quizOptionsList');
+      optionsEl.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      const lettersEn = ['A', 'B', 'C', 'D'];
+
+      item.options.forEach((optText, optIdx) => {
+        const card = document.createElement('div');
+        card.className = 'option-card';
+        if (quizState.userAnswers[idx] === optIdx) {
+          card.classList.add('selected');
+        }
+
+        const badge = document.createElement('span');
+        badge.className = 'option-letter';
+        badge.textContent = lang === 'th' ? letters[optIdx] : lettersEn[optIdx];
+
+        const label = document.createElement('span');
+        label.textContent = optText;
+
+        card.appendChild(badge);
+        card.appendChild(label);
+
+        card.addEventListener('click', () => {
+          quizState.userAnswers[idx] = optIdx;
+          renderQuizCurrentQuestion();
+        });
+
+        optionsEl.appendChild(card);
+      });
+
+      const btnPrev = document.getElementById('btnPrevQuestion');
+      const btnNext = document.getElementById('btnNextQuestion');
+      const btnSubmit = document.getElementById('btnSubmitQuiz');
+
+      btnPrev.disabled = idx === 0;
+      const hasAnsweredCurrent = quizState.userAnswers[idx] !== null;
+
+      if (idx < 4) {
+        btnNext.style.display = 'inline-flex';
+        btnNext.disabled = !hasAnsweredCurrent;
+        btnSubmit.style.display = 'none';
+      } else {
+        btnNext.style.display = 'none';
+        btnSubmit.style.display = 'inline-flex';
+        const allAnswered = quizState.userAnswers.every((a) => a !== null);
+        btnSubmit.disabled = !allAnswered;
+      }
+    }
+
+    function renderQuizEvaluation() {
+      quizState.isSubmitted = true;
+      document.getElementById('quizActiveContainer').style.display = 'none';
+      document.getElementById('quizResultContainer').style.display = 'block';
+
+      const lang = state.lang;
+      let score = 0;
+      quizState.questions.forEach((q, i) => {
+        if (quizState.userAnswers[i] === q.correctIndex) score++;
+      });
+
+      const pct = Math.round((score / 5) * 100);
+      document.getElementById('txtScoreValue').textContent =
+        lang === 'th'
+          ? `ได้คะแนน ${score} / 5 คะแนน (${pct}%)`
+          : `Score: ${score} / 5 (${pct}%)`;
+
+      const reviewList = document.getElementById('quizReviewList');
+      reviewList.innerHTML = '';
+
+      quizState.questions.forEach((item, idx) => {
+        const userAns = quizState.userAnswers[idx];
+        const isCorrect = userAns === item.correctIndex;
+
+        const card = document.createElement('div');
+        card.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
+
+        const badge = document.createElement('span');
+        badge.className = `review-badge ${isCorrect ? 'correct' : 'incorrect'}`;
+        badge.textContent = isCorrect
+          ? lang === 'th' ? '✓ ถูกต้อง' : '✓ Correct'
+          : lang === 'th' ? '✗ ไม่ถูกต้อง' : '✗ Incorrect';
+
+        const qTitle = document.createElement('div');
+        qTitle.style.fontWeight = '600';
+        qTitle.style.marginBottom = '6px';
+        qTitle.textContent = `${idx + 1}. ${item.q[lang]}`;
+
+        const ansLine = document.createElement('div');
+        ansLine.style.fontSize = '0.92rem';
+        ansLine.innerHTML =
+          lang === 'th'
+            ? `คำตอบของคุณ: <strong>${item.options[userAns]}</strong> &nbsp;|&nbsp; เฉลยที่ถูกต้อง: <strong style="color:#059669;">${item.options[item.correctIndex]}</strong>`
+            : `Your answer: <strong>${item.options[userAns]}</strong> &nbsp;|&nbsp; Correct answer: <strong style="color:#059669;">${item.options[item.correctIndex]}</strong>`;
+
+        const expBox = document.createElement('div');
+        expBox.className = 'explanation-box';
+        expBox.innerHTML = renderMixedLatexHTML(item.explanation[lang]);
+
+        card.appendChild(badge);
+        card.appendChild(qTitle);
+        card.appendChild(ansLine);
+        card.appendChild(expBox);
+        reviewList.appendChild(card);
+      });
+    }
+
+    function renderMixedLatexHTML(text) {
+      if (!window.katex) return text;
+      return text.replace(/\$\$(.+?)\$\$/g, (_, mathExpr) => {
+        try {
+          return `<div style="margin: 6px 0; overflow-x: auto;">${katex.renderToString(mathExpr, {
+            throwOnError: false,
+            displayMode: false
+          })}</div>`;
+        } catch (e) {
+          return mathExpr;
+        }
+      });
+    }
+
+    function openQuiz() {
+      const quizSec = document.getElementById('quizSection');
+      const toggleBtn = document.getElementById('btnToggleQuiz');
+      quizSec.classList.add('visible');
+      toggleBtn.classList.add('active');
+      document.getElementById('txtBtnQuiz').textContent = I18N[state.lang].btnQuizClose;
+      quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelAndCloseQuiz() {
+      const quizSec = document.getElementById('quizSection');
+      const toggleBtn = document.getElementById('btnToggleQuiz');
+      quizSec.classList.remove('visible');
+      toggleBtn.classList.remove('active');
+      document.getElementById('txtBtnQuiz').textContent = I18N[state.lang].btnQuiz;
+
+      generateQuizBank();
+      renderQuizCurrentQuestion();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*************************************************************************
+     * 9. EVENT LISTENERS & INITIALIZATION
+     *************************************************************************/
+    document.getElementById('btnStart').addEventListener('click', startSimulation);
+    document.getElementById('btnPause').addEventListener('click', pauseSimulation);
+    document.getElementById('btnReset').addEventListener('click', resetSimulation);
+
+    document.getElementById('btnAudioSource').addEventListener('click', () => toggleAudio('source'));
+    document.getElementById('btnAudioObserver').addEventListener('click', () => toggleAudio('observer'));
+    document.getElementById('btnAudioMute').addEventListener('click', toggleAudioMute);
+
+    document.getElementById('sliderFs').addEventListener('input', (e) => {
+      state.fs = Number(e.target.value);
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('sliderV').addEventListener('input', (e) => {
+      state.vDirect = Number(e.target.value);
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('inputTemp').addEventListener('input', (e) => {
+      state.tempC = parseFloat(e.target.value);
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('btnModeDirect').addEventListener('click', () => {
+      state.vMode = 'direct';
+      document.getElementById('btnModeDirect').classList.add('active');
+      document.getElementById('btnModeTemp').classList.remove('active');
+      document.getElementById('panelDirectV').style.display = 'block';
+      document.getElementById('panelTempV').style.display = 'none';
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+    });
+
+    document.getElementById('btnModeTemp').addEventListener('click', () => {
+      state.vMode = 'temp';
+      document.getElementById('btnModeTemp').classList.add('active');
+      document.getElementById('btnModeDirect').classList.remove('active');
+      document.getElementById('panelTempV').style.display = 'block';
+      document.getElementById('panelDirectV').style.display = 'none';
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+    });
+
+    document.getElementById('sliderVs').addEventListener('input', (e) => {
+      state.vsMag = Number(e.target.value);
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('btnVsLeft').addEventListener('click', () => {
+      state.vsDir = -1;
+      document.getElementById('btnVsLeft').classList.add('active');
+      document.getElementById('btnVsRight').classList.remove('active');
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('btnVsRight').addEventListener('click', () => {
+      state.vsDir = 1;
+      document.getElementById('btnVsRight').classList.add('active');
+      document.getElementById('btnVsLeft').classList.remove('active');
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('sliderVo').addEventListener('input', (e) => {
+      state.voMag = Number(e.target.value);
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('btnVoLeft').addEventListener('click', () => {
+      state.voDir = -1;
+      document.getElementById('btnVoLeft').classList.add('active');
+      document.getElementById('btnVoRight').classList.remove('active');
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    document.getElementById('btnVoRight').addEventListener('click', () => {
+      state.voDir = 1;
+      document.getElementById('btnVoRight').classList.add('active');
+      document.getElementById('btnVoLeft').classList.remove('active');
+      computeDopplerPhysics();
+      syncAudioFrequency();
+      updateUI();
+      drawScene();
+    });
+
+    // Quick Scenario Presets
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.preset;
+        state.isRunning = false;
+        state.isPaused = false;
+        stopAudio();
+        updatePlaybackButtons();
+
+        if (type === 'approach') {
+          state.xSource = 20;
+          state.xObserver = 78;
+          state.vsMag = 25;
+          state.vsDir = 1;
+          state.voMag = 0;
+          state.voDir = -1;
+        } else if (type === 'recede') {
+          state.xSource = 42;
+          state.xObserver = 18;
+          state.vsMag = 25;
+          state.vsDir = 1;
+          state.voMag = 0;
+          state.voDir = 1;
+        } else if (type === 'bothTowards') {
+          state.xSource = 18;
+          state.xObserver = 82;
+          state.vsMag = 20;
+          state.vsDir = 1;
+          state.voMag = 10;
+          state.voDir = -1;
+        } else if (type === 'observerChase') {
+          state.xSource = 45;
+          state.xObserver = 16;
+          state.vsMag = 15;
+          state.vsDir = 1;
+          state.voMag = 12;
+          state.voDir = 1;
+        }
+
+        document.getElementById('sliderVs').value = state.vsMag;
+        document.getElementById('sliderVo').value = state.voMag;
+        document.getElementById('btnVsLeft').classList.toggle('active', state.vsDir === -1);
+        document.getElementById('btnVsRight').classList.toggle('active', state.vsDir === 1);
+        document.getElementById('btnVoLeft').classList.toggle('active', state.voDir === -1);
+        document.getElementById('btnVoRight').classList.toggle('active', state.voDir === 1);
+
+        state.prevDiff = state.xObserver - state.xSource;
+        state.wavefronts = [];
+        computeDopplerPhysics();
+        updateUI();
+        drawScene();
+      });
+    });
+
+    // Toggle / Cancel Quiz Buttons
+    document.getElementById('btnToggleQuiz').addEventListener('click', () => {
+      const quizSec = document.getElementById('quizSection');
+      if (quizSec.classList.contains('visible')) {
+        cancelAndCloseQuiz();
+      } else {
+        openQuiz();
+      }
+    });
+
+    document.getElementById('btnCancelQuizTop').addEventListener('click', cancelAndCloseQuiz);
+    document.getElementById('btnCancelQuizBottom').addEventListener('click', cancelAndCloseQuiz);
+    document.getElementById('btnCloseQuizResult').addEventListener('click', cancelAndCloseQuiz);
+
+    // Quiz Navigation Buttons
+    document.getElementById('btnPrevQuestion').addEventListener('click', () => {
+      if (quizState.currentIndex > 0) {
+        quizState.currentIndex--;
+        renderQuizCurrentQuestion();
+      }
+    });
+
+    document.getElementById('btnNextQuestion').addEventListener('click', () => {
+      if (quizState.currentIndex < 4 && quizState.userAnswers[quizState.currentIndex] !== null) {
+        quizState.currentIndex++;
+        renderQuizCurrentQuestion();
+      }
+    });
+
+    document.getElementById('btnSubmitQuiz').addEventListener('click', renderQuizEvaluation);
+
+    document.getElementById('btnRegenerateQuiz').addEventListener('click', () => {
+      generateQuizBank();
+      renderQuizCurrentQuestion();
+    });
+
+    document.getElementById('btnRetakeNewQuiz').addEventListener('click', () => {
+      generateQuizBank();
+      renderQuizCurrentQuestion();
+    });
+
+    // Language Switcher
+    document.getElementById('btnLangToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'th' ? 'en' : 'th';
+      applyLanguage();
+      updateUI();
+      drawScene();
+    });
+
+    // Boot Application
+    window.addEventListener('load', () => {
+      generateQuizBank();
+      applyLanguage();
+      computeDopplerPhysics();
+      updateUI();
+      resizeCanvas();
+    });
+  </script>
+</body>
+</html>
